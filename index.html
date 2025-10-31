@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Python no HTML: Bondinho</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/pyscript.css" />
+    <script defer src="https://pyscript.net/releases/2024.1.1/pyscript.js"></script>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+        }
+        p {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 90%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #007bff;
+            min-height: 30px;
+            background-color: #e9f7ff;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bondinho - Verificação de Capacidade</h1>
+        <p>A cabine do bondinho tem capacidade máxima para **50 pessoas**.</p>
+
+        <label for="alunos">Número de Alunos:</label>
+        <input type="number" id="alunos" min="0" value="0">
+
+        <label for="monitores">Número de Monitores:</label>
+        <input type="number" id="monitores" min="0" value="0">
+
+        <button id="check-btn" py-click="verificar_capacidade()">Verificar Viagem</button>
+
+        <p>Resultado:</p>
+        <div id="output">Aguardando a verificação...</div>
+
+        <py-script>
+import js
+
+# Definição da capacidade máxima (como no problema original)
+CAPACIDADE_MAXIMA = 50
+
+def verificar_capacidade():
+    # 1. Obter os valores dos inputs do HTML usando o objeto 'js' para interagir com o DOM
+    try:
+        # Converte o valor do input (string) para número inteiro (int)
+        alunos = int(js.document.getElementById('alunos').value)
+        monitores = int(js.document.getElementById('monitores').value)
+    except ValueError:
+        js.document.getElementById('output').innerHTML = "Por favor, insira números válidos."
+        return
+
+    # 2. Calcular o total de pessoas
+    total_pessoas = alunos + monitores
+
+    # 3. Aplicar a lógica do problema (if/else)
+    if total_pessoas <= CAPACIDADE_MAXIMA:
+        # A lógica original do problema é: if total <= 50: print("Pode ir")
+        resultado = "Pode ir."
+        js.document.getElementById('output').style.backgroundColor = '#d4edda' # Cor verde claro para sucesso
+        js.document.getElementById('output').style.color = '#155724'
+    else:
+        # A lógica original do problema é: else: print("Não pode ir")
+        excesso = total_pessoas - CAPACIDADE_MAXIMA
+        resultado = "Não pode ir. Excedeu em " + str(excesso) + " pessoas."
+        js.document.getElementById('output').style.backgroundColor = '#f8d7da' # Cor vermelha clara para erro
+        js.document.getElementById('output').style.color = '#721c24'
+
+    # 4. Exibir o resultado no elemento HTML 'output', injetando o HTML
+    js.document.getElementById('output').innerHTML = resultado + "<br><small>Total: " + str(total_pessoas) + "</small>"
+
+        </py-script>
+    </div>
+</body>
+</html>
